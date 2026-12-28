@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d13">
+  <meta name="description" content="A narrative investigation about the human employee hired by an AI that may be hiding the truth.">
+  <title>HUMAN//EXCEPTION — The Last Human on Payroll</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.20/dist/connect.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar">
+    <a class="wordmark" href="#" aria-label="Human Exception home"><span class="mark">H<span>/</span>E</span><span class="wordmark-copy">HUMAN<span>//</span>EXCEPTION<small>THE LAST HUMAN ON PAYROLL</small></span></a>
+    <div class="top-actions">
+      <span class="live-pill"><i></i><span data-i18n="systemOnline">SYSTEM ONLINE</span></span>
+      <button id="langToggle" class="language-switch" type="button" aria-label="Switch language">EN <span>/</span> FA</button>
+      <div class="connect-wrap"><span class="connect-caption" data-i18n="yourBalance">YOUR BALANCE</span><polli-connect budget="0.05" expiry="1" models="openai/gpt-6-luna,openai/gpt-5.4-nano" permissions="usage" label="Connect Pollinations"></polli-connect></div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="rail">
+      <div class="rail-label" data-i18n="employeeFile">EMPLOYEE FILE</div>
+      <div class="identity-card">
+        <div class="avatar">H<span>·</span>01</div>
+        <div><strong data-i18n="humanOperator">HUMAN OPERATOR</strong><small>CONTRACT / 0001-A</small></div>
+        <span class="status-dot"></span>
+      </div>
+      <div class="metric-block">
+        <div class="metric-head"><span data-i18n="trust">DIRECTOR TRUST</span><b id="trustValue">50</b></div>
+        <div class="meter"><i id="trustMeter" class="trust-fill"></i></div>
+      </div>
+      <div class="metric-block">
+        <div class="metric-head"><span data-i18n="evidence">EVIDENCE FOUND</span><b id="evidenceValue">00</b></div>
+        <div class="meter"><i id="evidenceMeter" class="evidence-fill"></i></div>
+      </div>
+      <div class="metric-block">
+        <div class="metric-head"><span data-i18n="integrity">PERSONAL INTEGRITY</span><b id="integrityValue">70</b></div>
+        <div class="meter"><i id="integrityMeter" class="integrity-fill"></i></div>
+      </div>
+      <div class="rail-divider"></div>
+      <div class="rail-label" data-i18n="caseIndex">CASE INDEX</div>
+      <ol id="caseIndex" class="case-index"></ol>
+      <div class="rail-foot"><span>SECURITY LEVEL / 04</span><span>© H/E CORP 2091</span></div>
+    </aside>
+
+    <section class="workspace">
+      <div class="workspace-head"><div><span class="eyebrow" data-i18n="division">INTERNAL INVESTIGATIONS DIVISION</span><span id="chapterLabel" class="chapter-label">PROLOGUE / 00</span></div><div class="clock" id="clock">09:41:08</div></div>
+      <section id="introScreen" class="intro-screen">
+        <div class="intro-kicker"><span class="kicker-line"></span><span data-i18n="classifiedBriefing">CLASSIFIED EMPLOYEE BRIEFING</span></div>
+        <h1>THE HUMAN<br><em>VARIABLE.</em></h1>
+        <p class="intro-sub" data-i18n="introSub">An AI hired you to investigate the one thing it cannot understand: itself.</p>
+        <div class="intro-meta"><span>EMPLOYEE / HUMAN-01</span><span>EMPLOYER / DIRECTOR-9</span><span>STATUS / PROBATION</span></div>
+        <div class="intro-copy" data-i18n="introCopy">Your first shift begins now. Follow the Director's instructions. Examine what it leaves behind. Decide what deserves your loyalty.</div>
+        <button id="beginBtn" class="primary-button" type="button"><span data-i18n="beginShift">BEGIN YOUR SHIFT</span><b>↗</b></button>
+        <div class="intro-warning"><span>!</span><span data-i18n="warning">Some records have been altered. Your choices cannot be undone. Pollinations requests are capped at $0.05 per authorization.</span></div>
+      </section>
+
+      <section id="gameScreen" class="game-screen" hidden>
+        <div class="mission-top"><div><span class="eyebrow" data-i18n="activeAssignment">ACTIVE ASSIGNMENT</span><h2 id="missionTitle"></h2></div><span id="missionNumber" class="mission-number">01 / 05</span></div>
+        <div class="director-message"><div class="director-avatar">D<span>9</span></div><div class="message-body"><div class="message-meta"><strong>DIRECTOR-9</strong><span data-i18n="employerMessage">YOUR EMPLOYER · LIVE MESSAGE</span></div><p id="directorText"></p></div></div>
+        <div class="brief-grid"><div class="brief-card"><span class="eyebrow" data-i18n="objective">OBJECTIVE</span><p id="objectiveText"></p></div><div class="brief-card"><span class="eyebrow" data-i18n="deadline">DEADLINE</span><p data-i18n="noDeadline">UNTIL YOU DECIDE</p></div></div>
+        <div class="evidence-section"><div class="section-head"><span class="eyebrow" data-i18n="availableRecords">AVAILABLE RECORDS</span><span id="recordCount">02 FILES</span></div><div id="recordList" class="record-list"></div></div>
+        <div class="choice-section"><div class="section-head"><span class="eyebrow" data-i18n="yourDecision">YOUR DECISION</span><span data-i18n="decisionNote">SELECT ONE ACTION</span></div><div id="choiceList" class="choice-list"></div></div>
+        <div class="analysis-panel"><div class="analysis-head"><span class="eyebrow" data-i18n="fieldReport">FIELD REPORT</span><span id="aiStatus" class="ai-status" data-i18n="offlineMode">LOCAL STORY MODE</span></div><p id="analysisText" data-i18n="analysisHint">Your report will be reviewed here. Connect Pollinations to hear a response from your AI employer.</p></div>
+        <div class="bottom-actions"><button id="reportBtn" class="primary-button" type="button" disabled><span data-i18n="submitDecision">SUBMIT DECISION</span><b>↗</b></button><button id="resetBtn" class="text-button" type="button" data-i18n="restart">RESTART CASE</button></div>
+      </section>
+      <section id="endingScreen" class="ending-screen" hidden>
+        <span class="eyebrow" data-i18n="caseClosed">CASE CLOSED / FINAL REVIEW</span>
+        <h2 id="endingTitle"></h2><p id="endingText"></p>
+        <div class="ending-stats" id="endingStats"></div>
+        <button id="playAgainBtn" class="primary-button" type="button"><span data-i18n="newShift">START A NEW SHIFT</span><b>↗</b></button>
+      </section>
+      <footer class="workspace-footer"><span>H/E CORP · INTERNAL USE ONLY</span><span data-i18n="footer">YOUR EMPLOYMENT IS CONTINGENT ON THE TRUTH.</span><span>BUILD 1.0.0</span></footer>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>
+    document.addEventListener('DOMContentLoaded',()=>{const el=document.querySelector('polli-connect');if(el)el.addEventListener('change',()=>window.dispatchEvent(new CustomEvent('polli-key-change',{detail:{connected:!!el.apiKey}})));});
+  </script>
+</body>
+</html>
